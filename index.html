@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJT Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Container -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-background">
+            <div class="login-blob blob-1"></div>
+            <div class="login-blob blob-2"></div>
+            <div class="login-blob blob-3"></div>
+        </div>
+        
+        <div class="login-content">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>OJT Hours Tracker</h1>
+                    <p>Manage your training progress efficiently</p>
+                </div>
+
+                <div class="login-form-container">
+                    <!-- Login Form -->
+                    <div id="loginTab" class="login-form-wrapper active">
+                        <h2>Welcome Back</h2>
+                        <p class="form-subtitle">Sign in to your account to continue</p>
+                        
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="loginUsername">Username</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🔒</span>
+                                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-login">Sign In</button>
+                            <p id="loginError" class="error-message"></p>
+                        </form>
+
+                        <p class="form-footer">
+                            Don't have an account? 
+                            <button type="button" class="link-btn" onclick="switchTab('register')">Register here</button>
+                        </p>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="registerTab" class="login-form-wrapper">
+                        <h2>Create Account</h2>
+                        <p class="form-subtitle">Join and start tracking your OJT progress today</p>
+                        
+                        <form id="registerForm">
+                            <div class="form-group">
+                                <label for="regUsername">Username</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" id="regUsername" placeholder="Choose a username (min 3 chars)" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regPassword">Password</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">🔒</span>
+                                    <input type="password" id="regPassword" placeholder="Create a strong password (min 4 chars)" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regConfirmPassword">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <span class="input-icon">✓</span>
+                                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-register">Create Account</button>
+                            <p id="registerError" class="error-message"></p>
+                        </form>
+
+                        <p class="form-footer">
+                            Already have an account? 
+                            <button type="button" class="link-btn" onclick="switchTab('login')">Sign in here</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-info">
+                <div class="info-item">
+                    <span class="info-icon">📊</span>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your OJT hours and remaining days</p>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📋</span>
+                    <h3>Daily Records</h3>
+                    <p>Maintain official Daily Time Records</p>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🔐</span>
+                    <h3>Secure & Private</h3>
+                    <p>Your data stored safely in your account</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div>
+                    <h1>OJT Hours Tracker</h1>
+                    <p class="subtitle">On-the-Job Training Progress Monitor</p>
+                </div>
+                <div class="user-info">
+                    <span id="currentUser">Welcome, User!</span>
+                    <button id="logoutBtn" class="btn btn-secondary logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hours Calculator Section -->
+            <section class="section hours-section">
+                <h2>Hours Calculator</h2>
+                
+                <!-- Employee Information -->
+                <div class="info-card">
+                    <h3>Employee Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employeeName">Full Name:</label>
+                            <input type="text" id="employeeName" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="employeeDept">Department:</label>
+                            <input type="text" id="employeeDept" placeholder="e.g., IT, HR, Sales">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employeePos">Position/Role:</label>
+                            <input type="text" id="employeePos" placeholder="e.g., Intern, OJT Student">
+                        </div>
+                        <div class="form-group">
+                            <label for="trainingPeriod">Training Period:</label>
+                            <input type="text" id="trainingPeriod" placeholder="e.g., Jan 2026 - Mar 2026">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="requiredHours">Required Hours:</label>
+                    <input type="number" id="requiredHours" placeholder="e.g., 480" min="0">
+                    <span class="input-unit">hours</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="completedHours">Completed Hours:</label>
+                    <input type="number" id="completedHours" placeholder="e.g., 120" min="0">
+                    <span class="input-unit">hours</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="dailyHours">Working Hours Per Day:</label>
+                    <input type="number" id="dailyHours" value="8" min="0.5" step="0.5">
+                    <span class="input-unit">hours</span>
+                </div>
+
+                <!-- Stats Box -->
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <span class="stat-label">Remaining Hours:</span>
+                        <span class="stat-value" id="remainingHours">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Remaining Days:</span>
+                        <span class="stat-value highlight" id="remainingDays">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Progress:</span>
+                        <span class="stat-value" id="progressPercent">0%</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </section>
+
+            <!-- DTR Section -->
+            <section class="section dtr-section">
+                <h2>Daily Time Record (DTR)</h2>
+                
+                <!-- Add DTR Form -->
+                <div class="dtr-form">
+                    <h3>Add New Entry</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dtrDate">Date:</label>
+                            <input type="date" id="dtrDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="dtrDay">Day:</label>
+                            <select id="dtrDay">
+                                <option value="">Select Day</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dtrTimeIn">Time In:</label>
+                            <input type="time" id="dtrTimeIn">
+                        </div>
+                        <div class="form-group">
+                            <label for="dtrTimeOut">Time Out:</label>
+                            <input type="time" id="dtrTimeOut">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dtrHours">Hours Worked:</label>
+                        <input type="number" id="dtrHours" placeholder="0.00" step="0.25" min="0" readonly>
+                        <span class="input-unit">hours</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dtrNotes">Notes/Activities:</label>
+                        <textarea id="dtrNotes" placeholder="Describe tasks completed..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="addDtrBtn" class="btn btn-primary">Add Entry</button>
+                        <button id="clearDtrBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+                </div>
+
+                <!-- DTR Table -->
+                <div class="dtr-table-container">
+                    <h3>DTR Entries</h3>
+                    <table class="dtr-table" id="dtrTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Day</th>
+                                <th>Time In</th>
+                                <th>Time Out</th>
+                                <th>Hours</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dtrTableBody">
+                            <tr class="empty-row">
+                                <td colspan="7">No entries yet. Add your first DTR entry above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Print & Export Buttons -->
+                <div class="action-buttons">
+                    <button id="printDtrBtn" class="btn btn-success">Print DTR</button>
+                    <button id="exportDtrBtn" class="btn btn-info">Export to CSV</button>
+                    <button id="clearAllDtrBtn" class="btn btn-danger">Clear All</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 OJT Tracker | Keep track of your progress!</p>
+        </footer>
+    </div>
+
+    <!-- Print Template (Hidden) -->
+    <div id="printTemplate" class="print-template">
+        <div class="print-header-section">
+            <h1 class="print-company-name">DAILY TIME RECORD (DTR)</h1>
+            <p class="print-subtitle">Employee On-the-Job Training (OJT) Program</p>
+        </div>
+
+        <div class="employee-info-section">
+            <div class="info-row">
+                <div class="info-field">
+                    <label>Name:</label>
+                    <span id="printEmployeeName" class="print-value">_________________________________</span>
+                </div>
+                <div class="info-field">
+                    <label>Department:</label>
+                    <span id="printDepartment" class="print-value">_________________________________</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-field">
+                    <label>Position:</label>
+                    <span id="printPosition" class="print-value">_________________________________</span>
+                </div>
+                <div class="info-field">
+                    <label>Period Covered:</label>
+                    <span id="printPeriod" class="print-value">_________________________________</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-field">
+                    <label>Required Hours:</label>
+                    <span id="printReqHours" class="print-value">_____ hrs</span>
+                </div>
+                <div class="info-field">
+                    <label>Completed Hours:</label>
+                    <span id="printCompHours" class="print-value">_____ hrs</span>
+                </div>
+                <div class="info-field">
+                    <label>Remaining Hours:</label>
+                    <span id="printRemHours" class="print-value">_____ hrs</span>
+                </div>
+            </div>
+        </div>
+
+        <table class="print-dtr-table">
+            <thead>
+                <tr>
+                    <th style="width: 10%">Date</th>
+                    <th style="width: 12%">Day</th>
+                    <th style="width: 12%">Time In</th>
+                    <th style="width: 12%">Time Out</th>
+                    <th style="width: 10%">Hours</th>
+                    <th style="width: 44%">Activities / Remarks</th>
+                </tr>
+            </thead>
+            <tbody id="printTableBody">
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" style="text-align: right; font-weight: 600;">TOTAL HOURS:</td>
+                    <td id="printTotalHours" style="font-weight: 600;">0.00</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="signature-section">
+            <div class="signature-line">
+                <div class="sig-item">
+                    <div class="sig-space"></div>
+                    <p class="sig-label">Trainee/OJT Student</p>
+                    <p class="sig-date">Date</p>
+                </div>
+                <div class="sig-item">
+                    <div class="sig-space"></div>
+                    <p class="sig-label">Supervisor/Mentor</p>
+                    <p class="sig-date">Date</p>
+                </div>
+                <div class="sig-item">
+                    <div class="sig-space"></div>
+                    <p class="sig-label">Department Head/Manager</p>
+                    <p class="sig-date">Date</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="print-footer">
+            <p>This Daily Time Record is certified true and correct.</p>
+            <p style="font-size: 0.85em; margin-top: 8px;">Printed on: <span id="printDateStamp"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
